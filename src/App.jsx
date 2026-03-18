@@ -18,26 +18,30 @@ function App() {
 
 	return (
 		<>
-			{Object.entries(data).map((customer) => (
-				<table key={customer}>
-					<thead>
-						<tr>
-							<th colSpan='3' key={customer[0]}>
-								{customer[0]}
-							</th>
-						</tr>
-					</thead>
-					<tbody>
-						{Object.entries(customer[1]).map((m, i) => (
-							<tr key={i}>
-								{m.map((col) => (
-									<td key={col}>{col}</td>
-								))}
+			{Object.entries(data).map(([customerName, customerData]) => {
+				const total = Object.values(customerData).reduce((a, b) => a + b, 0);
+				customerData["Total"] = total;
+				return (
+					<table key={customerName}>
+						<thead>
+							<tr>
+								<th colSpan='3' key={customerName}>
+									{customerName}
+								</th>
 							</tr>
-						))}
-					</tbody>
-				</table>
-			))}
+						</thead>
+						<tbody>
+							{Object.entries(customerData).map((m, i) => (
+								<tr key={i}>
+									{m.map((col) => (
+										<td key={col}>{col}</td>
+									))}
+								</tr>
+							))}
+						</tbody>
+					</table>
+				);
+			})}
 		</>
 	);
 }
