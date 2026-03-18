@@ -19,15 +19,15 @@ const getComputedRewards = (amt) => {
 		rewardAmount += 2 * (amt - 100);
 		rewardAmount += 1 * 50;
 	} else if (amt > 50) {
-		rewardAmount += 1 * 50;
+		rewardAmount += 1 * (amt - 50);
 	}
 	return rewardAmount;
 };
 
 const getMonthName = (dt) => {
-	const year = new Date(dt).getFullYear();
-	const month = new Date(dt).getMonth();
-	return new Date(year, month).toLocaleString("default", {
+	const date = new Date(dt);
+
+	return date.toLocaleString("default", {
 		month: "long",
 	});
 };
