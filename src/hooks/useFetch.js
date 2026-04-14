@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { customerTransactions } from "../utils/TransactionData";
 import { calculateRewards } from "../utils/CalculateRewards";
+import { FetchTransactions } from "../api/FetchTransactions";
 
 export const useFetch = () => {
 	const [state, setState] = useState({
@@ -10,17 +10,12 @@ export const useFetch = () => {
 	});
 
 	useEffect(() => {
-		const fetchData = () => {
-			return new Promise((resolve) => {
-				setTimeout(() => {
-					resolve(customerTransactions);
-				}, 1000);
-			});
-		};
-
-		fetchData()
+		FetchTransactions()
 			.then((res) => {
+				if (!res) return;
 				const data = calculateRewards(res);
+				console.log(data);
+
 				setState((prev) => ({ ...prev, data }));
 			})
 			.catch((error) => setState((prev) => ({ ...prev, error: error.message })))

@@ -13,14 +13,12 @@ import { useFetch } from "./hooks/useFetch";
 function App() {
 	const { data, isLoading, error } = useFetch();
 
-	if (isLoading || Object.keys(data).length === 0) return <p>Loading Data..</p>;
+	if (isLoading) return <p>Loading Data..</p>;
 	if (error) return <p>{error}</p>;
-
+	if (Object.keys(data).length === 0) return <p>No data found!</p>;
 	return (
 		<>
 			{Object.entries(data).map(([customerName, customerData]) => {
-				const total = Object.values(customerData).reduce((a, b) => a + b, 0);
-				customerData["Total"] = total;
 				return (
 					<table key={customerName}>
 						<thead>
@@ -38,6 +36,12 @@ function App() {
 									))}
 								</tr>
 							))}
+							<tr>
+								<td>Total</td>
+								<td>
+									{Object.values(customerData).reduce((a, b) => a + b, 0)}
+								</td>
+							</tr>
 						</tbody>
 					</table>
 				);

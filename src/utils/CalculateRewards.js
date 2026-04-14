@@ -8,8 +8,10 @@ export const calculateRewards = (transactions) => {
 		if (!rewards[c.customer][month]) {
 			rewards[c.customer][month] = 0;
 		}
+
 		rewards[c.customer][month] += getComputedRewards(c.amount);
 	});
+
 	return rewards;
 };
 
@@ -27,7 +29,7 @@ const getComputedRewards = (amt) => {
 const getMonthName = (dt) => {
 	const date = new Date(dt);
 
-	return date.toLocaleString("default", {
+	return date.toLocaleString("en-US", {
 		month: "long",
 	});
 };
